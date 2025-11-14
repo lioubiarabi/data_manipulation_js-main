@@ -778,3 +778,12 @@ function getEmployeesByProject() {
   }
   console.log(array)
 }
+
+//13
+function getEmployeesWithMoreThanTwoSkills() {
+  let array = [];
+  for (let e of employees) {
+    e.skills.length > 2 && array.push(e)
+  }
+  console.log(array)
+}
