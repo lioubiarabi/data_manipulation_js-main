@@ -787,3 +787,12 @@ function getEmployeesWithMoreThanTwoSkills() {
   }
   console.log(array)
 }
+
+//14
+function getEmployeesByLastNameInitial() {
+  let array = [];
+  for (let e of employees) {
+    e.lastName[0] == "L" && array.push(e)
+  }
+  console.log(array)
+}
