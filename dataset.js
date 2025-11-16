@@ -754,45 +754,62 @@ const employees = [
 /* EASY */
 
 //Easy - Basic Data Retrieval
-function getFirstEmployeeFirstName() {
-  console.log(employees[0].firstName)
+function getFirstEmployeeFirstName(employees) {
+  return employees[0].firstName;
 }
 
 
 /* Medium */
 
 //11
-function countEnglishSpeakingEmployees() {
+function countEnglishSpeakingEmployees(employees) {
   let count = 0;
   for (let employee of employees) {
     for (let language of employee.languages) language == "English" && count++;
   }
-  console.log(count)
+  return count;
 }
 
 //12
-function getEmployeesByProject() {
+function getEmployeesByProject(employees) {
   let array = [];
   for (let e of employees) {
     for (let p of e.projects) p == "Project Gamma" && array.push(e)
   }
-  console.log(array)
+  return array;
 }
 
 //13
-function getEmployeesWithMoreThanTwoSkills() {
+function getEmployeesWithMoreThanTwoSkills(employees) {
   let array = [];
   for (let e of employees) {
     e.skills.length > 2 && array.push(e)
   }
-  console.log(array)
+  return array;
 }
 
 //14
-function getEmployeesByLastNameInitial() {
+function getEmployeesByLastNameInitial(employees) {
   let array = [];
   for (let e of employees) {
     e.lastName[0] == "L" && array.push(e)
   }
-  console.log(array)
+  return array;
+}
+
+//15
+function calculateAverageSalaryByDepartment(employees) {
+  let departments = {};
+  for(let e of employees) {
+    if(!departments[e.department]) departments[e.department] = {total:0, count: 0}
+    
+    departments[e.department].total += e.salary;
+    departments[e.department].count++;
+
+  }
+  
+  let average = {};
+  for(let d in departments) average[d] = Math.ceil(departments[d].total/departments[d].count);
+
+ return average
 }
